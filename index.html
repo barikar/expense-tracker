@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expense Tracker</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="container">
+
+    <h1>💰 Expense Tracker Dashboard</h1>
+
+    <!-- Summary -->
+    <div class="summary">
+      <div class="card balance">Balance: ₹{{ balance }}</div>
+      <div class="card income">Income: ₹{{ income }}</div>
+      <div class="card expense">Expense: ₹{{ expense }}</div>
+    </div>
+
+    <!-- Form -->
+    <div class="form">
+      <input v-model="title" placeholder="Enter title" />
+      <input v-model.number="amount" type="number" placeholder="Enter amount" />
+      <select v-model="type">
+        <option>Income</option>
+        <option>Expense</option>
+      </select>
+      <button @click="addTransaction">Add</button>
+    </div>
+
+    <!-- Chart -->
+    <canvas id="expenseChart"></canvas>
+
+    <!-- Transaction List -->
+    <ul class="list">
+      <li v-for="(t, index) in transactions" :key="index">
+        {{ t.title }} - ₹{{ t.amount }}
+        <span :class="t.type">{{ t.type }}</span>
+        <button @click="removeTransaction(index)">X</button>
+      </li>
+    </ul>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
